@@ -1,0 +1,48 @@
+{
+  "name": "@millerjem/typedactor",
+  "version": "0.1.0",
+  "description": "A typed actor-model runtime with sequential mailboxes, supervision, and request/reply.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/ActorModel.js",
+  "types": "./dist/ActorModel.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/ActorModel.d.ts",
+      "import": "./dist/ActorModel.js"
+    },
+    "./ActorModel": {
+      "types": "./dist/ActorModel.d.ts",
+      "import": "./dist/ActorModel.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/ActorModel.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.type-tests.json && node --test test/*.test.mjs",
+    "example": "npm run build && node examples/counter.mjs",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/millerjem/typedactor.git"
+  },
+  "keywords": [
+    "actor-model",
+    "actors",
+    "typescript",
+    "mailbox",
+    "supervision"
+  ],
+  "private": true
+}
